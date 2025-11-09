@@ -1,15 +1,26 @@
 {
-  "name": "oop-final",
+  "name": "anitrackerr",
   "version": "1.0.0",
-  "description": "",
+  "description": "An Electron-based desktop application for tracking and managing anime and manga watchlists",
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
-  "keywords": [],
+  "keywords": [
+    "anime",
+    "manga",
+    "tracker",
+    "watchlist",
+    "electron",
+    "desktop-app"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "electron": "^38.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/AniTrackerr.git"
   }
 }
