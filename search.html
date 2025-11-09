@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AniTracker</title>
+  <link rel="stylesheet" href="fyp.css">
+  <nav class="main-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="search.html" >AniTracker</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+      <span class="burger"></span>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="search.html" class="nav-link">Home</a></li>
+      <li><a href="search.html#resultsList" class="nav-link">Search</a></li>
+      <li><a href="watchlist.html" class="nav-link">Watchlist</a></li>
+      
+    </ul>
+  </div>
+</nav>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #resultsList div { border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .details-btn { background-color: #4CAF50; color: white; border: none; padding: 8px 15px; font-size: 14px; margin-top: 5px; cursor: pointer; border-radius: 3px; }
+    body {
+      
+      background-image: url('https://i.pinimg.com/736x/20/bd/bd/20bdbd248c03d155cbdcb39db0319dbe.jpg'); 
+      background-size: cover;       
+      background-repeat: no-repeat; 
+      background-position: center;  
+    }
+  </style>
+</head>
+<body>
+  
+
+  <div>
+    <input type="text" id="searchInput" placeholder="Search for an anime..." style="padding:8px; width:300px;">
+    <button id="searchBtn" style="padding:8px 15px;">Search</button>
+
+    <label>Type:
+        <select id="search-type">
+        <option value="anime">Anime</option>
+        <option value="manga">Manga</option>
+        </select>
+    </label>
+
+
+
+    <button id="open-watchlist" style="padding:8px 15px; margin-left:10px;">Watchlist</button>
+  </div>
+
+  <div class="slideshow-container">
+
+  <div class="slide fade">
+    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/24244.jpg" alt="Naruto">
+  </div>
+
+  <div class="slide fade">
+    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/24389.jpg" alt="Doraemon">
+  </div>
+
+  <div class="slide fade">
+    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/24356.jpg" alt="Kakashi">
+  </div>
+
+  <div class="slide fade">
+    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/23984.jpg" alt="Kakashi">
+  </div>
+  </div>
+
+  <hr>
+
+  <h2>Results</h2>
+  <div id="resultsList">
+    <p>Enter a query and click search to see results.</p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>

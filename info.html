@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Anime Details</title>
+<link rel="stylesheet" href="fyp.css">
+<nav class="main-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="search.html" >AniTracker</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+      <span class="burger"></span>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="search.html" class="nav-link">Home</a></li>
+      <li><a href="search.html#resultsList" class="nav-link">Search</a></li>
+      <li><a href="watchlist.html" class="nav-link">Watchlist</a></li>
+      
+    </ul>
+  </div>
+</nav>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    h2 { border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+    button { cursor:pointer; padding:6px 10px; border-radius:4px; border:none; background:#1976d2; color:white; }
+    body {
+      
+      background-image: url('https://i.pinimg.com/736x/20/bd/bd/20bdbd248c03d155cbdcb39db0319dbe.jpg'); 
+      background-size: cover;       
+      background-repeat: no-repeat; 
+      background-position: center;  
+    }
+  </style>
+</head>
+<body>
+  <button class="back-home" onclick="window.location.href='search.html'">⬅ Back </button>
+  <h1>Anime Details ✨</h1>
+  <div id="displayinfo">
+    <p>Loading details... (this should appear immediately)</p>
+  </div>
+  <script src="renderer.js"></script>
+  
+</body>
+</html>

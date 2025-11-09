@@ -1,0 +1,516 @@
+/* fyp.css - Naruto-inspired modern theme
+   - Place a background image at ./images/naruto-bg.jpg or change the --bg-url variable
+   - Modern UI: soft cards, glassy overlays, orange accents, subtle glow
+*/
+
+/* Import a clean, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Montserrat:wght@300;500&display=swap');
+
+:root{
+  /* Naruto-inspired palette */
+  --bg-url: url('./images/naruto-bg.jpg'); /* change path as needed */
+  --accent: #ff7a18;       /* bright orange */
+  --accent-dark: #e65b00;  /* darker orange */
+  --ink: #0f1724;          /* near-black/ink */
+  --muted: #9aa4b2;        /* muted grey */
+  --card: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(10,10,10,0.35);
+  --glow: rgba(255,122,24,0.16);
+  --radius: 10px;
+  --max-width: 1100px;
+}
+
+/* Page background: image + gradient fallback + tinted overlay for readability */
+html,body{
+  height: 100%;
+  margin: 0;
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: white;
+  background:
+    linear-gradient(180deg, rgba(3,8,23,0.55) 0%, rgba(6,12,30,0.55) 100%),
+    var(--bg-url);
+  background-size: cover;
+  background-position: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: auto;
+}
+
+.main-nav {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(3,6,12,0.55), rgba(3,6,12,0.35));
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.main-nav .nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.main-nav .brand {
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--accent, #ff7a18);
+  text-decoration: none;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-right: 8px;
+}
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  margin-left: auto;
+  cursor: pointer;
+}
+.nav-toggle .burger {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: white;
+  position: relative;
+  transition: transform .18s ease;
+}
+.nav-toggle .burger::before,
+.nav-toggle .burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: white;
+  transition: transform .18s ease, top .18s ease, bottom .18s ease;
+}
+.nav-toggle .burger::before { top: -7px; }
+.nav-toggle .burger::after { bottom: -7px; }
+
+/* Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  margin-left: auto;
+  align-items: center;
+}
+.nav-links li { margin: 0; }
+.nav-links a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.92);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background .12s ease, transform .08s ease;
+}
+.nav-links a:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.03);
+}
+.nav-links a.active {
+  background: linear-gradient(90deg, rgba(255,122,24,0.12), rgba(230,91,0,0.08));
+  color: white;
+  box-shadow: 0 6px 20px rgba(230,91,0,0.06);
+}
+
+/* Responsive: collapse to hamburger on small screens */
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    right: 18px;
+    background: linear-gradient(180deg, rgba(6,8,15,0.92), rgba(6,8,15,0.96));
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 10px;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 10px;
+    width: 200px;
+    transform-origin: top right;
+    transform: scale(.98);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .16s ease, opacity .16s ease;
+  }
+  .nav-links.open {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* subtle animated leaf / swirl (pure CSS) — small accent at top-right */
+.bg-accent {
+  position: fixed;
+  right: 24px;
+  top: 18px;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.03), transparent 30%),
+    linear-gradient(135deg, rgba(255,122,24,0.06), transparent 40%);
+  border-radius: 50%;
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  z-index: 0;
+  animation: slow-pulse 8s infinite ease-in-out;
+}
+@keyframes slow-pulse{
+  0% { transform: scale(0.98) rotate(0deg); opacity: 0.95; }
+  50% { transform: scale(1.06) rotate(6deg); opacity: 1; }
+  100%{ transform: scale(0.98) rotate(0deg); opacity: 0.95; }
+}
+
+/* content container */
+.container {
+  max-width: var(--max-width);
+  margin: 28px auto;
+  padding: 28px;
+  position: relative;
+  z-index: 2; /* above bg-accent */
+}
+
+/* Header / Title */
+h1 {
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+  margin: 0 0 12px 0;
+  font-size: 34px;
+  color: var(--accent);
+  text-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 28px rgba(255,122,24,0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Small subtitle or tagline */
+h1::after {
+  content: "— Shinobi Tracker";
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Inputs and buttons */
+input[type="text"], select {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  color: white;
+  padding: 10px 12px;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  min-width: 220px;
+  transition: box-shadow .18s ease, transform .12s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+input[type="text"]::placeholder { color: rgba(255,255,255,0.5); }
+
+input[type="text"]:focus, select:focus {
+  box-shadow: 0 6px 28px var(--glow);
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+/* Primary buttons */
+button {
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(230,91,0,0.12);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  font-family: 'Rajdhani', sans-serif;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(230,91,0,0.16); }
+button.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: white;
+  box-shadow: none;
+}
+
+/* Layout sections */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  margin: 18px 0;
+}
+
+/* Results area */
+#resultsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.result-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 12px;
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: transform .14s ease, box-shadow .14s ease;
+  box-shadow: 0 6px 20px rgba(1,6,20,0.45);
+}
+.result-card:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(0,0,0,0.55); }
+
+.result-card img {
+  width: 88px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* meta text next to image */
+.result-meta {
+  flex: 1;
+  min-width: 0;
+}
+.result-meta h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: white;
+  font-weight: 700;
+}
+.result-meta p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.25;
+  max-height: 3.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* actions inside card */
+.result-actions {
+  margin-top: 8px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+/* "Details" style */
+.details-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.add-watch {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px dashed rgba(255,255,255,0.08);
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Info / details page */
+#displayinfo {
+  background: linear-gradient(180deg, rgba(6,10,22,0.42), rgba(6,8,15,0.32));
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 10px 40px rgba(3,6,12,0.6);
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.info-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Watchlist cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 12px;
+  border-radius: 10px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+}
+.card img { width: 110px; height: 140px; object-fit: cover; border-radius: 6px; }
+
+/* small meta inside watchlist */
+.meta h4 { margin:0 0 6px 0; font-size: 16px; color: white; }
+.meta p { margin:0; color: var(--muted); font-size: 13px; }
+
+/* small action controls */
+.actions { display:flex; gap:8px; margin-top:10px; }
+.actions button { padding:8px 10px; border-radius:6px; font-weight:600; }
+
+/* empty state */
+.empty {
+  color: rgba(255,255,255,0.6);
+  background: rgba(0,0,0,0.18);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255,255,255,0.04);
+  text-align: center;
+}
+
+/* small badges */
+.badge {
+  display:inline-block;
+  font-size:12px;
+  padding:6px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.25);
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Footer-ish note */
+.credits {
+  margin-top: 26px;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 880px){
+  .info-grid { grid-template-columns: 1fr; }
+  .result-card { flex-direction: row; }
+  #resultsList { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  h1 { font-size: 28px; }
+  .container { padding: 18px; }
+}
+
+/* tiny decorative Naruto-styled underline for headings */
+h2 {
+  position: relative;
+  padding-bottom: 6px;
+  margin-top: 18px;
+  color: white;
+  font-weight: 600;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 86px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255,122,24,0.95), rgba(230,91,0,0.9));
+  box-shadow: 0 8px 30px rgba(230,91,0,0.08);
+}
+
+.back-home {
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(255,122,24,0.25);
+  font-family: 'Rajdhani', sans-serif;
+  margin-bottom: 14px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.back-home:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(255,122,24,0.35);
+}
+
+  /* Style the label and select */
+  label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-left: 15px;
+    color: #fff; /* White text for visibility on dark/bg images */
+  }
+
+  select {
+    padding: 6px 10px;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #2c3e50; /* Dark background */
+    color: #fff;               /* White text */
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  select:hover {
+    border-color: #ff6f00; /* Highlight on hover */
+    box-shadow: 0 0 5px rgba(255, 111, 0, 0.6);
+  }
+
+  select:focus {
+    border-color: #ff6f00;
+    box-shadow: 0 0 5px rgba(255, 111, 0, 0.8);
+  }
+
+.slideshow-container {
+  width: 100%;
+  max-width: 900px;
+  height: 420px;
+  position: relative;
+  margin: 20px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+.slide {
+  display: none;
+  height: 100%;
+  width: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Fade animation */
+.fade {
+  animation: fadeEffect 1.5s ease-in-out;
+}
+
+@keyframes fadeEffect {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
